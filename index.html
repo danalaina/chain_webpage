@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="description"
         content="">
-  <meta name="keywords" content="PhysConvex">
+  <meta name="keywords" content="CHAIN">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>PhysConvex: Physics-Informed Dynamic Convex Fields for Reconstruction and Simulation</title>
+  <title>Interpreting Bottom-up Decision-Making of CNNs via Hierarchical Inference</title>
 
   <!-- Global site tag (gtag.js) - Google Analytics -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-PYVRSFMDRL"></script>
@@ -88,24 +88,26 @@
     <div class="container is-max-desktop">
       <div class="columns is-centered">
         <div class="column has-text-centered">
-          <h1 class="title is-1 publication-title">PhysConvex: Physics-Informed Dynamic Convex Fields for Reconstruction and Simulation</h1>
+          <h1 class="title is-1 publication-title">Interpreting Bottom-up Decision-Making of CNNs via Hierarchical Inference</h1>
           <div class="is-size-5 publication-authors">
             <span class="author-block">
-              <a href="https://danalaina.github.io/">Dan Wang</a><sup>1</sup>,</span>
+              <a href="https://danalaina.github.io/">Dan Wang</a><sup>2</sup>,</span>
             <span class="author-block">
-              <a href="https://xrcui.github.io/">Xinrui Cui</a><sup>2</sup>,</span>
+              <a href="https://xrcui.github.io/">Xinrui Cui</a><sup>1</sup>,</span>
             <span class="author-block">
-              <a href="https://serge.belongie.com/">Serge Belongie</a><sup>3</sup>,
+              <a href="http://staff.ustc.edu.cn/~xunchen/">Xun Chen</a><sup>1</sup>,
             </span>
             <span class="author-block">
-              <a href="https://cseweb.ucsd.edu/~ravir/">Ravi Ramamoorthi</a><sup>2</sup>,
+              <a href="https://ipl.ece.ubc.ca/">Rabab Ward</a><sup>2</sup>,
+            </span>
+            <span class="author-block">
+              <a href="https://people.ece.ubc.ca/~zjanew/">Z. Jane Wang</a><sup>2</sup>
             </span>
           </div>
 
           <div class="is-size-5 publication-authors">
-            <span class="author-block"><sup>1</sup>University of California, San Diego</span>
-            <span class="author-block"><sup>2</sup>University of North Texas</span>
-            <span class="author-block"><sup>3</sup>University of Copenhagen</span>
+            <span class="author-block"><sup>1</sup>University of Science and Technology of China</span>
+            <span class="author-block"><sup>2</sup>University of British Columbia</span>
           </div>
 
           <div class="column has-text-centered">
@@ -121,16 +123,27 @@
                 </a>
               </span> -->
               <span class="link-block">
-                <a href="https://arxiv.org/html/2602.18886v1"
+                <a href="./static/paper/CHAIN.pdf"
                    class="external-link button is-normal is-rounded is-dark">
                   <span class="icon">
-                      <i class="ai ai-arxiv"></i>
+                      <i class="fas fa-file-pdf"></i>
                   </span>
-                  <span>arXiv</span>
+                  <span>PDF</span>
                 </a>
               </span>
 
               <!-- Video Link. -->
+              </div>
+              <!-- Added image for model visualization -->
+              <div class="publication-image" style="margin-top: 1rem;">
+                <img src="./static/images/workflow.jpg" alt="Model visualization" style="max-width:100%;height:auto;">
+              </div>
+              <!-- Description paragraph-->
+              <div class="publication-description" style="margin-top: 1rem; text-align: justify;">
+                <p>
+                  CHAIN provides both instance-level and class-level interpretations to explain the network decision-making process. Specifically, a network decision-making process can be interpreted by the hierarchical inference of visual concepts from low to high semantic levels.
+                </p>
+              </div>
               <!-- <span class="link-block">
                 <a href="https://www.youtube.com/watch?v=MrKrnHhk8IA"
                    class="external-link button is-normal is-rounded is-dark">
@@ -253,7 +266,7 @@
         <h2 class="title is-3">Abstract</h2>
         <div class="content has-text-justified">
           <p>
-            Reconstructing and simulating dynamic scenes only from videos with both visual realism and physical consistency remains a fundamental challenge. Existing 3D representations, such as NeRFs and 3DGS, excel in appearance reconstruction but struggle to capture complex material deformation and dynamics. We propose PhysConvex, a Physics-informed Dynamic Convex Field that unifies visual reconstruction and physical simulation. PhysConvex represents deformable radiance fields using physically grounded 3D convex primitives governed by continuum mechanics. We introduce a boundary-driven dynamic convex representation that models deformation through vertex and surface dynamics, capturing spatially adaptive, non-uniform deformation, and evolving boundaries. To efficiently simulate complex geometries and heterogeneous materials, we further develop a reduced-order convex simulation that advects dynamic convex fields using neural skinning eigenmodes as shape- and material-aware deformation bases with time-varying reduced DOFs under Newtonian dynamics. Convex dynamics also offers compact, gap-free volumetric coverage, enhancing both geometric efficiency and simulation fidelity. Experiments demonstrate that PhysConvex achieves physically consistent dynamic reconstruction of geometry, appearance, and physical properties from videos, outperforming existing methods.
+            With the great success of convolutional neural networks (CNNs), interpretation of their internal network mechanism has been increasingly critical, while the network decision-making logic is still an open issue. In the bottom-up hierarchical logic of neuroscience, the decision-making process can be deduced from a series of sub-decision-making processes from low to high levels. Inspired by this, we propose the Concept-harmonized HierArchical INference (CHAIN) interpretation scheme. In CHAIN, a network decision-making process from shallow to deep layers is interpreted by the hierarchical backward inference based on visual concepts from high to low semantic levels. Firstly, we learned a general hierarchical visual-concept representation in CNN layered feature space by concept harmonizing model on a large concept dataset. Secondly, for interpreting a specific network decision-making process, we conduct the concept-harmonized hierarchical inference backward from the highest to the lowest semantic level. Specifically, the network learning for a target concept at a deeper layer is disassembled into that for concepts at shallower layers. Finally, a specific network decision-making process is explained as a form of concept-harmonized hierarchical inference, which is intuitively comparable to the bottom-up hierarchical visual recognition way. Quantitative and qualitative experiments demonstrate the effectiveness of the proposed CHAIN at both instance and class levels.
           </p>
           <!-- <p>
             Our approach augments neural radiance fields
@@ -428,11 +441,15 @@
 <section class="section" id="BibTeX">
   <div class="container is-max-desktop content">
     <h2 class="title">BibTeX</h2>
-    <pre><code>@article{wang2026physconvex,
-  title={PhysConvex: Physics-Informed 3D Dynamic Convex Radiance Fields for Reconstruction and Simulation},
-  author={Wang, Dan and Cui, Xinrui and Belongie, Serge and Ramamoorthi, Ravi},
-  journal={arXiv preprint arXiv:2602.18886},
-  year={2026}
+    <pre><code>@ARTICLE{9491931,
+  author={Wang, Dan and Cui, Xinrui and Chen, Xun and Ward, Rabab and Wang, Z. Jane},
+  journal={IEEE Transactions on Image Processing}, 
+  title={Interpreting Bottom-Up Decision-Making of CNNs via Hierarchical Inference}, 
+  year={2021},
+  volume={30},
+  number={},
+  pages={6701-6714},
+  doi={10.1109/TIP.2021.3097187}
 }</code></pre>
   </div>
 </section>
